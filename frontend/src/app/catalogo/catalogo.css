@@ -1,0 +1,106 @@
+.catalogo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.catalogo-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.catalogo-header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.catalogo-header p {
+  font-size: 16px;
+  color: #666;
+}
+
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.clase-card {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clase-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.clase-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.clase-card-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.estado {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #e8f5e9;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.descripcion {
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.clase-info {
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+}
+
+.clase-info p {
+  margin: 7px 0;
+}
+
+.horarios {
+  margin-top: 18px;
+}
+
+.horarios h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.horario {
+  background: #f7f7f7;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.horario p {
+  margin: 4px 0;
+}
+
+.sin-horarios,
+.sin-clases {
+  color: #777;
+}
+
+.sin-clases {
+  text-align: center;
+  padding: 40px 0;
+}
