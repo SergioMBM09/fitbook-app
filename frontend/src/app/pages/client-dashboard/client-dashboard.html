@@ -1,0 +1,21 @@
+<div class="client-container">
+  <h2>Servicios Disponibles</h2>
+
+  <div *ngIf="mensaje" class="alert">
+    {{ mensaje }}
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card" *ngFor="let servicio of servicios">
+      <h3>{{ servicio.nombre }}</h3>
+      <p class="desc">{{ servicio.descripcion }}</p>
+      <p class="price">Precio: S/ {{ servicio.precio }}</p>
+      <button (click)="reservar(servicio.id)">Reservar Clase</button>
+    </div>
+
+    <!-- Mensaje si no hay servicios cargados -->
+    <div *ngIf="servicios.length === 0" class="no-services">
+      <p>No hay servicios disponibles en este momento.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,105 @@
+<div class="admin-layout">
+  <nav class="admin-navbar">
+    <div class="brand">Fitbook Admin</div>
+    <div class="user-profile">
+      <span class="avatar">A</span>
+      <span>Administrador Principal</span>
+    </div>
+  </nav>
+
+  <main class="admin-content">
+    <header class="page-header">
+      <h1>Panel de Control Administrativo</h1>
+      <p>Gestión integral de usuarios, reservas y métricas en tiempo real.</p>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Total Usuarios</h3>
+          <h2>{{ stats.totalUsuarios }}</h2>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Total Reservas</h3>
+          <h2>{{ stats.totalReservas }}</h2>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Clases Activas</h3>
+          <h2>{{ stats.clasesActivas }}</h2>
+        </div>
+      </div>
+    </section>
+
+    <div class="tables-container">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Gestión de Usuarios</h3>
+          <button class="btn-primary">+ Nuevo Usuario</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let u of usuarios">
+                <td>#{{ u.id }}</td>
+                <td><strong>{{ u.nombre }}</strong></td>
+                <td>{{ u.email }}</td>
+                <td>
+                  <span class="badge" [ngClass]="{'active': u.estado === 'Activo', 'inactive': u.estado === 'Inactivo'}">
+                    {{ u.estado }}
+                  </span>
+                </td>
+                <td><button class="btn-action">Editar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Gestión de Reservas</h3>
+          <button class="btn-secondary">Exportar Reporte</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Reserva</th>
+                <th>Cliente</th>
+                <th>Clase</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let r of reservas">
+                <td>#{{ r.id }}</td>
+                <td>{{ r.cliente }}</td>
+                <td>{{ r.clase }}</td>
+                <td>{{ r.fecha }}</td>
+                <td>
+                   <span class="badge" [ngClass]="{'active': r.estado === 'Confirmada', 'pending': r.estado === 'Pendiente', 'inactive': r.estado === 'Cancelada'}">
+                     {{ r.estado }}
+                   </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

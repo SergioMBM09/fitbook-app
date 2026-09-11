@@ -1,0 +1,17 @@
+<div class="login-container">
+  <h2>Iniciar Sesión Fitbook</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Correo Electrónico</label>
+      <input type="email" formControlName="email" placeholder="tucorreo@email.com">
+    </div>
+
+    <div class="form-group">
+      <label>Contraseña</label>
+      <input type="password" formControlName="password" placeholder="******">
+    </div>
+
+    <button type="submit">Ingresar</button>
+  </form>
+</div>
