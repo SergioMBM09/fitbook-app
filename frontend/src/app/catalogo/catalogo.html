@@ -1,0 +1,79 @@
+<section class="catalogo">
+
+  <div class="catalogo-header">
+    <h1>Catálogo de clases</h1>
+    <p>Conoce nuestras clases, entrenadores y horarios disponibles.</p>
+  </div>
+
+  <div class="catalogo-grid">
+
+    <article
+      class="clase-card"
+      *ngFor="let clase of clases"
+    >
+
+      <div class="clase-card-header">
+        <h2>{{ clase.nombre }}</h2>
+        <span class="estado">
+          {{ clase.estado }}
+        </span>
+      </div>
+
+      <p class="descripcion">
+        {{ clase.descripcion }}
+      </p>
+
+      <div class="clase-info">
+
+        <p>
+          <strong>Entrenador:</strong>
+          {{ obtenerNombreEntrenador(clase.entrenadorId) }}
+        </p>
+
+        <p>
+          <strong>Capacidad máxima:</strong>
+          {{ clase.capacidadMaxima }}
+        </p>
+
+      </div>
+
+      <div class="horarios">
+
+        <h3>Horarios</h3>
+
+        <div
+          class="horario"
+          *ngFor="let horario of obtenerHorariosClase(clase.id)"
+        >
+          <p>
+            <strong>Fecha:</strong>
+            {{ horario.fecha }}
+          </p>
+
+          <p>
+            {{ horario.horaInicio }} - {{ horario.horaFin }}
+          </p>
+        </div>
+
+        <p
+          class="sin-horarios"
+          *ngIf="obtenerHorariosClase(clase.id).length === 0"
+        >
+          Sin horarios disponibles
+        </p>
+
+      </div>
+
+    </article>
+
+  </div>
+
+  <div
+    class="sin-clases"
+    *ngIf="clases.length === 0"
+  >
+    <p>No hay clases disponibles.</p>
+  </div>
+
+</section>
+
