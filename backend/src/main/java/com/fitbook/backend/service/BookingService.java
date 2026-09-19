@@ -1,13 +1,14 @@
 package com.fitbook.backend.service;
 
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.fitbook.backend.model.Activity;
 import com.fitbook.backend.model.Booking;
 import com.fitbook.backend.model.User;
 import com.fitbook.backend.repository.ActivityRepository;
 import com.fitbook.backend.repository.BookingRepository;
 import com.fitbook.backend.repository.UserRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class BookingService {
@@ -16,7 +17,8 @@ public class BookingService {
     private final ActivityRepository activityRepository;
     private final UserRepository userRepository;
 
-    public BookingService(BookingRepository bookingRepository, ActivityRepository activityRepository, UserRepository userRepository) {
+    public BookingService(BookingRepository bookingRepository, ActivityRepository activityRepository,
+            UserRepository userRepository) {
         this.bookingRepository = bookingRepository;
         this.activityRepository = activityRepository;
         this.userRepository = userRepository;
@@ -60,7 +62,6 @@ public class BookingService {
 
         booking.setStatus("CANCELLED");
         bookingRepository.save(booking);
-
 
         Activity activity = booking.getActivity();
         activity.setCurrentBookings(activity.getCurrentBookings() - 1);
