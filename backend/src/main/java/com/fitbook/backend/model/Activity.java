@@ -22,6 +22,9 @@ public class Activity {
     @Column(nullable = false)
     private int currentBookings = 0;
 
+    public Activity() {
+    }
+
     public Activity(LocalDateTime startTime, int maxCapacity, int currentBookings, String name, Long id) {
         this.startTime = startTime;
         this.maxCapacity = maxCapacity;
