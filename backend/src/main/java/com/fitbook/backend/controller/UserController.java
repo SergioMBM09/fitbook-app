@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import com.fitbook.backend.model.RoleEnum;
+
 @RestController
 @RequestMapping("/api/users")
 @CrossOrigin(origins = "*")
@@ -20,8 +22,9 @@ public class UserController {
     }
 
     @GetMapping
-    public List<UserResponseDto> findAll() {
-        return userService.findAll().stream().map(UserResponseDto::from).toList();
+    public List<UserResponseDto> findAll(@RequestParam(required = false) RoleEnum role) {
+        var users = role == null ? userService.findAll() : userService.findAllByRole(role);
+        return users.stream().map(UserResponseDto::from).toList();
     }
 
     @GetMapping("/{id}")
