@@ -51,8 +51,14 @@ npm run build
 - `POST /api/auth/register` — registra un usuario.
 - `POST /api/auth/login` — autentica y devuelve el token JWT.
 - `GET /api/users` — lista usuarios autenticados.
+- `GET /api/users?role=ROLE_CLIENTE` — filtra usuarios mediante una consulta JPQL.
 - `GET /api/users/{id}` — consulta un usuario.
 - `PUT /api/users/{id}` — actualiza datos no sensibles.
 - `DELETE /api/users/{id}` — elimina un usuario autorizado.
+
+El registro devuelve `201 Created`; los errores de validación devuelven `400`, los
+recursos inexistentes `404`, los conflictos de email `409` y las rutas protegidas
+sin token `401/403`. La evidencia reproducible consiste en los resultados de
+`mvnw test`, las respuestas HTTP de estos endpoints y los logs de arranque.
 
 Swagger queda disponible en `/swagger-ui.html` cuando el backend está iniciado.
