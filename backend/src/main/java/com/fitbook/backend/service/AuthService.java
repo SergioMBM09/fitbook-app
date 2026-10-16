@@ -14,6 +14,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -40,8 +42,9 @@ public class AuthService {
     }
 
     public String login(LoginDto loginDto) {
+        String email = loginDto.getEmail().trim().toLowerCase();
         Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(loginDto.getEmail(), loginDto.getPassword())
+                new UsernamePasswordAuthenticationToken(email, loginDto.getPassword())
         );
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
@@ -51,7 +54,7 @@ public class AuthService {
     public String register(RegisterDto registerDto) {
         String email = registerDto.getEmail().trim().toLowerCase();
         if (userRepository.existsByEmail(email)) {
-            throw new RuntimeException("El email ya está registrado.");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "El correo ya está registrado");
         }
 
         User user = new User();
@@ -61,7 +64,8 @@ public class AuthService {
 
         Set<Role> roles = new HashSet<>();
         Role userRole = roleRepository.findByName(RoleEnum.ROLE_CLIENTE)
-                .orElseThrow(() -> new RuntimeException("Error: Rol no encontrado."));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+                        "No se pudo asignar el rol de usuario"));
         roles.add(userRole);
         user.setRoles(roles);
 

@@ -8,6 +8,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.security.authentication.BadCredentialsException;
 
 import java.time.Instant;
 import java.util.LinkedHashMap;
@@ -39,6 +40,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
     public ResponseEntity<Map<String, Object>> dataIntegrity() {
         return response(HttpStatus.CONFLICT, "La operación viola una restricción de datos", null);
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<Map<String, Object>> badCredentials() {
+        return response(HttpStatus.UNAUTHORIZED, "Correo o contraseña incorrectos", null);
     }
 
     private ResponseEntity<Map<String, Object>> response(HttpStatus status, String message, Object details) {

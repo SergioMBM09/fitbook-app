@@ -11,6 +11,7 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import io.jsonwebtoken.JwtException;
 
 import java.io.IOException;
 
@@ -30,19 +31,26 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String header = request.getHeader("Authorization");
         if (header != null && header.startsWith("Bearer ")) {
             String token = header.substring(7);
-            if (tokenProvider.validateToken(token)) {
-                try {
+            try {
+                if (tokenProvider.validateToken(token)) {
                     String username = tokenProvider.getUsername(token);
                     UserDetails details = userDetailsService.loadUserByUsername(username);
                     var authentication = new UsernamePasswordAuthenticationToken(
                             details, null, details.getAuthorities());
                     authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                     SecurityContextHolder.getContext().setAuthentication(authentication);
-                } catch (UsernameNotFoundException ignored) {
-                    SecurityContextHolder.clearContext();
                 }
+            } catch (JwtException | IllegalArgumentException | UsernameNotFoundException ignored) {
+                SecurityContextHolder.clearContext();
             }
         }
         filterChain.doFilter(request, response);
+    }
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getServletPath();
+
+        return path.equals("/api/auth/login")
+                || path.equals("/api/auth/register");
     }
 }
