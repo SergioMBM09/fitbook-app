@@ -31,14 +31,24 @@ public class UserService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
     }
 
+    public User findByEmail(String email) {
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
+    }
+
+    public User updateCurrent(String email, UserUpdateDto dto) {
+        return update(findByEmail(email).getId(), dto);
+    }
+
     public User update(Long id, UserUpdateDto dto) {
         User user = findById(id);
-        userRepository.findByEmail(dto.getEmail()).filter(other -> !other.getId().equals(id))
+        String email = dto.getEmail().trim().toLowerCase();
+        userRepository.findByEmail(email).filter(other -> !other.getId().equals(id))
                 .ifPresent(other -> {
                     throw new ResponseStatusException(HttpStatus.CONFLICT, "El email ya está registrado");
                 });
         user.setName(dto.getName().trim());
-        user.setEmail(dto.getEmail().trim().toLowerCase());
+        user.setEmail(email);
         return userRepository.save(user);
     }
 

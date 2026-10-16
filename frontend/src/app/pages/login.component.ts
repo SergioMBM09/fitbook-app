@@ -1,0 +1,48 @@
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
+import { AuthService } from '../core/auth.service';
+import { errorMessage } from '../core/api';
+
+@Component({
+  selector: 'app-login', imports: [ReactiveFormsModule, RouterLink],
+  template: `
+    <main class="auth-page">
+      <a class="brand auth-brand" routerLink="/"><span class="brand-mark">F</span> FitBook</a>
+      <section class="auth-card">
+        <span class="eyebrow">Bienvenido de nuevo</span><h1>Inicia sesión</h1>
+        <p class="muted">Continúa organizando tus entrenamientos.</p>
+        @if (sessionExpired()) { <div class="alert alert-info">Tu sesión terminó. Inicia sesión nuevamente.</div> }
+        @if (registered()) { <div class="alert alert-success">Cuenta creada. Ya puedes iniciar sesión.</div> }
+        @if (profileEmailUpdated()) { <div class="alert alert-info">Tu correo cambió. Inicia sesión con tu nuevo correo.</div> }
+        @if (error()) { <div class="alert alert-error">{{ error() }}</div> }
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" formControlName="email" autocomplete="email" placeholder="tu@correo.com">
+            @if (invalid('email')) { <small>Ingresa un correo válido.</small> }</div>
+          <div class="field"><label for="password">Contraseña</label><div class="password-field"><input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres"><button type="button" (click)="showPassword.set(!showPassword())">{{ showPassword() ? 'Ocultar' : 'Mostrar' }}</button></div>
+            @if (invalid('password')) { <small>La contraseña es obligatoria.</small> }</div>
+          <button class="button button-primary button-full" [disabled]="loading()">{{ loading() ? 'Ingresando…' : 'Iniciar sesión' }}</button>
+        </form>
+        <p class="auth-switch">¿Aún no tienes cuenta? <a routerLink="/register">Regístrate</a></p>
+      </section>
+    </main>`
+})
+export class LoginComponent {
+  private readonly fb = inject(FormBuilder); private readonly auth = inject(AuthService);
+  private readonly router = inject(Router); private readonly route = inject(ActivatedRoute);
+  readonly loading = signal(false); readonly error = signal(''); readonly showPassword = signal(false);
+  readonly sessionExpired = signal(this.route.snapshot.queryParamMap.get('session') === 'expired');
+  readonly profileEmailUpdated = signal(this.route.snapshot.queryParamMap.get('profile') === 'email-updated');
+  readonly registered = signal(Boolean(history.state?.registered));
+  readonly form = this.fb.nonNullable.group({ email: ['', [Validators.required, Validators.email]], password: ['', Validators.required] });
+  invalid(name: 'email' | 'password'): boolean { const c = this.form.controls[name]; return c.invalid && (c.touched || c.dirty); }
+  submit(): void {
+    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
+    this.loading.set(true); this.error.set('');
+    this.auth.login(this.form.getRawValue()).pipe(finalize(() => this.loading.set(false))).subscribe({
+      next: () => void this.router.navigateByUrl(this.route.snapshot.queryParamMap.get('returnUrl') || '/app/dashboard'),
+      error: e => this.error.set(errorMessage(e))
+    });
+  }
+}
