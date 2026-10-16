@@ -19,6 +19,13 @@ DB_PASSWORD=********
 JWT_SECRET=********
 ```
 
+En IntelliJ IDEA se configuran en **Run/Debug Configurations → Environment variables**.
+Para desarrollo local puedes usar `backend/.env.example` como plantilla; define esos
+valores en la configuración de ejecución de IntelliJ o en un `.env` local (excluido de Git).
+Si `JWT_SECRET` se omite, el backend genera una clave efímera en memoria y las sesiones
+JWT dejan de ser válidas al reiniciar. En entornos compartidos o productivos debe definirse
+una clave estable de al menos 32 bytes.
+
 La base de datos y sus tablas deben existir previamente. El backend no usa `create` ni `create-drop`.
 
 ## Ejecución en IntelliJ IDEA
