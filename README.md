@@ -1,0 +1,58 @@
+# FitBook
+
+Aplicación full-stack para autenticación y gestión de usuarios de FitBook.
+
+## Arquitectura
+
+- `backend/`: API REST Spring Boot 3.2.5, Java 17, Spring MVC, Spring Security, JWT, Spring Data JPA y MySQL.
+- `frontend/`: Angular standalone application.
+- Capas del backend: controller, service, repository, model/entity, DTO y security.
+
+## Configuración
+
+No se almacenan credenciales en el repositorio. Configura estas variables antes de iniciar el backend:
+
+```text
+DB_URL=jdbc:mysql://localhost:3306/fitbook_db?useSSL=false&serverTimezone=UTC
+DB_USERNAME=fitbook
+DB_PASSWORD=********
+JWT_SECRET=********
+```
+
+La base de datos y sus tablas deben existir previamente. El backend no usa `create` ni `create-drop`.
+
+## Ejecución en IntelliJ IDEA
+
+1. Abre `backend/pom.xml` como proyecto Maven y selecciona JDK 17.
+2. Crea una configuración Spring Boot para `com.fitbook.backend.BackendApplication`.
+3. Define las variables de entorno anteriores en la configuración.
+4. Ejecuta `BackendApplication`.
+5. En otra terminal:
+
+```powershell
+cd frontend
+npm ci
+npm start
+```
+
+## Comandos
+
+```powershell
+cd backend
+.\mvnw.cmd test
+.\mvnw.cmd spring-boot:run
+
+cd ..\frontend
+npm run build
+```
+
+## API principal
+
+- `POST /api/auth/register` — registra un usuario.
+- `POST /api/auth/login` — autentica y devuelve el token JWT.
+- `GET /api/users` — lista usuarios autenticados.
+- `GET /api/users/{id}` — consulta un usuario.
+- `PUT /api/users/{id}` — actualiza datos no sensibles.
+- `DELETE /api/users/{id}` — elimina un usuario autorizado.
+
+Swagger queda disponible en `/swagger-ui.html` cuando el backend está iniciado.

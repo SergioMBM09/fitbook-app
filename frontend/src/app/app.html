@@ -1,0 +1,32 @@
+<main class="auth-shell">
+  <section class="auth-card">
+    <h1>{{ title() }}</h1>
+    <p>Gestión de usuarios y reservas deportivas</p>
+
+    <div class="tabs">
+      <button type="button" [class.active]="mode === 'login'" (click)="mode = 'login'">Iniciar sesión</button>
+      <button type="button" [class.active]="mode === 'register'" (click)="mode = 'register'">Registrarse</button>
+    </div>
+
+    <form (ngSubmit)="submit()">
+      @if (mode === 'register') {
+        <label>
+          Nombre
+          <input name="name" [(ngModel)]="name" required />
+        </label>
+      }
+      <label>
+        Email
+        <input type="email" name="email" [(ngModel)]="email" required />
+      </label>
+      <label>
+        Contraseña
+        <input type="password" name="password" [(ngModel)]="password" minlength="8" required />
+      </label>
+      <button class="primary" type="submit">{{ mode === 'login' ? 'Entrar' : 'Crear cuenta' }}</button>
+    </form>
+
+    @if (message) { <p class="success">{{ message }}</p> }
+    @if (error) { <p class="error">{{ error }}</p> }
+  </section>
+</main>
