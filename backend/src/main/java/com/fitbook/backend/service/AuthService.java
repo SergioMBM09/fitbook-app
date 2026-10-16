@@ -49,13 +49,14 @@ public class AuthService {
     }
 
     public String register(RegisterDto registerDto) {
-        if (userRepository.existsByEmail(registerDto.getEmail())) {
+        String email = registerDto.getEmail().trim().toLowerCase();
+        if (userRepository.existsByEmail(email)) {
             throw new RuntimeException("El email ya está registrado.");
         }
 
         User user = new User();
-        user.setName(registerDto.getName());
-        user.setEmail(registerDto.getEmail());
+        user.setName(registerDto.getName().trim());
+        user.setEmail(email);
         user.setPassword(passwordEncoder.encode(registerDto.getPassword()));
 
         Set<Role> roles = new HashSet<>();
