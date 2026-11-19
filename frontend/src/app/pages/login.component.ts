@@ -4,12 +4,13 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../core/auth.service';
 import { errorMessage } from '../core/api';
+import { LucideDumbbell, LucideEye, LucideEyeOff } from '@lucide/angular';
 
 @Component({
-  selector: 'app-login', imports: [ReactiveFormsModule, RouterLink],
+  selector: 'app-login', imports: [ReactiveFormsModule, RouterLink, LucideDumbbell, LucideEye, LucideEyeOff],
   template: `
     <main class="auth-page">
-      <a class="brand auth-brand" routerLink="/"><img class="brand-mark" src="/fitbook-mark.svg" alt="" width="34" height="34"><span>FitBook</span></a>
+      <a class="brand auth-brand" routerLink="/"><span class="brand-mark"><svg lucideDumbbell [size]="20" [strokeWidth]="2" aria-hidden="true"></svg></span><span>FitBook</span></a>
       <section class="auth-card">
         <span class="eyebrow">Bienvenido de nuevo</span><h1>Inicia sesión</h1>
         <p class="muted">Continúa organizando tus entrenamientos.</p>
@@ -20,7 +21,7 @@ import { errorMessage } from '../core/api';
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
           <div class="field"><label for="email">Correo electrónico <span class="required-mark" aria-label="obligatorio">*</span></label><input id="email" type="email" formControlName="email" autocomplete="email" placeholder="tu@correo.com" [attr.aria-invalid]="invalid('email')">
             @if (invalid('email')) { <small>{{ form.controls.email.errors?.['required'] ? 'El correo electrónico es obligatorio.' : 'Ingresa un correo válido de máximo 180 caracteres.' }}</small> }</div>
-          <div class="field"><label for="password">Contraseña <span class="required-mark" aria-label="obligatorio">*</span></label><div class="password-field"><input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" placeholder="Tu contraseña" [attr.aria-invalid]="invalid('password')"><button type="button" (click)="showPassword.set(!showPassword())">{{ showPassword() ? 'Ocultar' : 'Mostrar' }}</button></div>
+          <div class="field"><label for="password">Contraseña <span class="required-mark" aria-label="obligatorio">*</span></label><div class="password-field"><input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" placeholder="Tu contraseña" [attr.aria-invalid]="invalid('password')"><button type="button" (click)="showPassword.set(!showPassword())" [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'">@if (showPassword()) { <svg lucideEyeOff [size]="17" [strokeWidth]="2"></svg> } @else { <svg lucideEye [size]="17" [strokeWidth]="2"></svg> }</button></div>
             @if (invalid('password')) { <small>La contraseña es obligatoria.</small> }</div>
           <button class="button button-primary button-full" [disabled]="loading()">{{ loading() ? 'Ingresando…' : 'Iniciar sesión' }}</button>
         </form>

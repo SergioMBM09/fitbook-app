@@ -21,4 +21,5 @@ public interface ExerciseRepository extends JpaRepository<Exercise, Long> {
     List<Exercise> findAllByIdInAndOwnerEmail(Collection<Long> ids, String email);
     long countByOwnerEmail(String email);
     List<Exercise> findTop5ByOwnerEmailOrderByUpdatedAtDesc(String email);
+    List<Exercise> findAllByOwnerEmail(String email);
 }

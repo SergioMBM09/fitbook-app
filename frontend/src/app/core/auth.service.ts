@@ -14,6 +14,7 @@ export class AuthService {
   private readonly storageKey = 'fitbook-token';
   private readonly tokenState = signal<string | null>(this.validStoredToken());
   readonly authenticated = computed(() => Boolean(this.tokenState()));
+  readonly currentProfile = signal<UserProfile | null>(null);
 
   private validStoredToken(): string | null {
     const token = localStorage.getItem(this.storageKey);
@@ -57,10 +58,19 @@ export class AuthService {
     return this.http.post(`${API_URL}/auth/register`, request, { responseType: 'text' });
   }
 
-  profile(): Observable<UserProfile> { return this.http.get<UserProfile>(`${API_URL}/users/me`); }
+  profile(): Observable<UserProfile> {
+    return this.http.get<UserProfile>(`${API_URL}/users/me`).pipe(
+      tap(profile => this.currentProfile.set(profile))
+    );
+  }
+
+  isAdmin(): boolean {
+    return this.currentProfile()?.roles?.includes('ROLE_ADMIN') ?? false;
+  }
 
   logout(): void {
     localStorage.removeItem(this.storageKey);
     this.tokenState.set(null);
+    this.currentProfile.set(null);
   }
 }
