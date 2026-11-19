@@ -21,4 +21,5 @@ public interface RoutineRepository extends JpaRepository<Routine, Long> {
     long countByOwnerEmail(String email);
     long countByOwnerEmailAndActiveTrue(String email);
     List<Routine> findTop5ByOwnerEmailOrderByUpdatedAtDesc(String email);
+    List<Routine> findAllByOwnerEmail(String email);
 }

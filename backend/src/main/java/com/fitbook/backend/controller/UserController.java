@@ -8,6 +8,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -43,7 +45,13 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable Long id, Authentication authentication) {
+        var target = userService.findById(id);
+        var current = userService.findByEmail(authentication.getName());
+        if (target.getId().equals(current.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "No puedes eliminar tu propia cuenta desde la administración");
+        }
         userService.delete(id);
         return ResponseEntity.noContent().build();
     }
@@ -61,7 +69,14 @@ public class UserController {
 
     @DeleteMapping("/me")
     public ResponseEntity<Void> deleteCurrent(Authentication authentication) {
-        userService.delete(userService.findByEmail(authentication.getName()).getId());
+        var current = userService.findByEmail(authentication.getName());
+        boolean isAdmin = current.getRoles().stream()
+                .anyMatch(role -> role.getName() == RoleEnum.ROLE_ADMIN);
+        if (isAdmin) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "Las cuentas administrativas no pueden eliminarse desde este flujo");
+        }
+        userService.deleteByEmail(current.getEmail());
         return ResponseEntity.noContent().build();
     }
 }

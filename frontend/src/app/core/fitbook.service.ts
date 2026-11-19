@@ -41,4 +41,8 @@ export class FitbookService {
   updateProfile(payload: Pick<UserProfile, 'name' | 'email'>): Observable<UserProfile> {
     return this.http.put<UserProfile>(`${API_URL}/users/me`, payload);
   }
+  deleteMyAccount(): Observable<void> { return this.http.delete<void>(`${API_URL}/users/me`); }
+
+  users(): Observable<UserProfile[]> { return this.http.get<UserProfile[]>(`${API_URL}/users`); }
+  deleteUser(id: number): Observable<void> { return this.http.delete<void>(`${API_URL}/users/${id}`); }
 }

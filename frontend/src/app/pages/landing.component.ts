@@ -1,14 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../core/auth.service';
+import { LucideDumbbell } from '@lucide/angular';
 
 @Component({
   selector: 'app-landing',
-  imports: [RouterLink],
+  imports: [RouterLink, LucideDumbbell],
   template: `
     <main class="landing">
       <nav class="public-nav container">
-        <a class="brand" routerLink="/"><span class="brand-mark">F</span> FitBook</a>
+        <a class="brand" routerLink="/"><span class="brand-mark"><svg lucideDumbbell [size]="20" [strokeWidth]="2" aria-hidden="true"></svg></span> <span>FitBook</span></a>
         <div class="nav-actions">
           @if (auth.authenticated()) {
             <a class="button button-primary" routerLink="/app/dashboard">Ir al panel</a>
