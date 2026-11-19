@@ -8,7 +8,7 @@ import { AuthService } from '../core/auth.service';
   template: `
     <main class="landing">
       <nav class="public-nav container">
-        <a class="brand" routerLink="/"><span class="brand-mark">F</span> FitBook</a>
+        <a class="brand" routerLink="/"><img class="brand-mark" src="/fitbook-mark.svg" alt="" width="34" height="34"> <span>FitBook</span></a>
         <div class="nav-actions">
           @if (auth.authenticated()) {
             <a class="button button-primary" routerLink="/app/dashboard">Ir al panel</a>

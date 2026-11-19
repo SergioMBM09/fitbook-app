@@ -37,6 +37,14 @@ class FitbookApiIntegrationTests {
         mockMvc.perform(get("/api/users/me").header("Authorization", bearer))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.email").value(email));
 
+        mockMvc.perform(get("/api/users").header("Authorization", bearer))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post("/api/exercises").header("Authorization", bearer)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("name", "Bad", "muscleGroup", "Legs",
+                                "difficulty", "INVALIDO", "durationMinutes", 10))))
+                .andExpect(status().isBadRequest());
+
         String exerciseJson = mockMvc.perform(post("/api/exercises").header("Authorization", bearer)
                         .contentType(MediaType.APPLICATION_JSON).content(json(Map.of(
                                 "name", "Squat", "description", "Test", "muscleGroup", "Legs",

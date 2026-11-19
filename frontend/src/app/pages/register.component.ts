@@ -13,15 +13,15 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
   selector: 'app-register', imports: [ReactiveFormsModule, RouterLink],
   template: `
     <main class="auth-page">
-      <a class="brand auth-brand" routerLink="/"><span class="brand-mark">F</span> FitBook</a>
+      <a class="brand auth-brand" routerLink="/"><img class="brand-mark" src="/fitbook-mark.svg" alt="" width="34" height="34"><span>FitBook</span></a>
       <section class="auth-card">
         <span class="eyebrow">Empieza hoy</span><h1>Crea tu cuenta</h1><p class="muted">Tus rutinas, ejercicios y objetivos en un solo lugar.</p>
         @if (error()) { <div class="alert alert-error">{{ error() }}</div> }
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-          <div class="field"><label for="name">Nombre</label><input id="name" formControlName="name" autocomplete="name" placeholder="Tu nombre completo">@if (invalid('name')) { <small>Ingresa entre 2 y 100 caracteres.</small> }</div>
-          <div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" formControlName="email" autocomplete="email" placeholder="tu@correo.com">@if (invalid('email')) { <small>Ingresa un correo válido.</small> }</div>
-          <div class="field"><label for="password">Contraseña</label><div class="password-field"><input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres"><button type="button" (click)="showPassword.set(!showPassword())">{{ showPassword() ? 'Ocultar' : 'Mostrar' }}</button></div>@if (invalid('password')) { <small>Usa entre 8 y 100 caracteres.</small> }</div>
-          <div class="field"><label for="confirm">Confirmar contraseña</label><input id="confirm" [type]="showPassword() ? 'text' : 'password'" formControlName="confirmPassword" autocomplete="new-password">@if (form.hasError('passwordMismatch') && form.controls.confirmPassword.touched) { <small>Las contraseñas no coinciden.</small> }</div>
+          <div class="field"><label for="name">Nombre <span class="required-mark" aria-label="obligatorio">*</span></label><input id="name" formControlName="name" autocomplete="name" placeholder="Tu nombre completo" [attr.aria-invalid]="invalid('name')">@if (invalid('name')) { <small>{{ form.controls.name.errors?.['required'] ? 'El nombre es obligatorio.' : 'El nombre no puede superar 100 caracteres.' }}</small> }</div>
+          <div class="field"><label for="email">Correo electrónico <span class="required-mark" aria-label="obligatorio">*</span></label><input id="email" type="email" formControlName="email" autocomplete="email" placeholder="tu@correo.com" [attr.aria-invalid]="invalid('email')">@if (invalid('email')) { <small>{{ form.controls.email.errors?.['required'] ? 'El correo electrónico es obligatorio.' : 'Ingresa un correo válido de máximo 180 caracteres.' }}</small> }</div>
+          <div class="field"><label for="password">Contraseña <span class="required-mark" aria-label="obligatorio">*</span></label><div class="password-field"><input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" [attr.aria-invalid]="invalid('password')"><button type="button" (click)="showPassword.set(!showPassword())">{{ showPassword() ? 'Ocultar' : 'Mostrar' }}</button></div>@if (invalid('password')) { <small>Usa entre 8 y 100 caracteres.</small> }</div>
+          <div class="field"><label for="confirm">Confirmar contraseña <span class="required-mark" aria-label="obligatorio">*</span></label><input id="confirm" [type]="showPassword() ? 'text' : 'password'" formControlName="confirmPassword" autocomplete="new-password" [attr.aria-invalid]="form.hasError('passwordMismatch') && form.controls.confirmPassword.touched">@if (form.hasError('passwordMismatch') && form.controls.confirmPassword.touched) { <small>Las contraseñas no coinciden.</small> }</div>
           <button class="button button-primary button-full" [disabled]="loading()">{{ loading() ? 'Creando cuenta…' : 'Crear cuenta' }}</button>
         </form>
         <p class="auth-switch">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
@@ -32,7 +32,7 @@ export class RegisterComponent {
   private readonly fb = inject(FormBuilder); private readonly auth = inject(AuthService); private readonly router = inject(Router);
   readonly loading = signal(false); readonly error = signal(''); readonly showPassword = signal(false);
   readonly form = this.fb.nonNullable.group({
-    name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
+    name: ['', [Validators.required, Validators.maxLength(100)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(180)]],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(100)]],
     confirmPassword: ['', Validators.required]

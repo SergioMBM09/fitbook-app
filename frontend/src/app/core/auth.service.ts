@@ -12,10 +12,37 @@ export interface RegisterRequest extends LoginRequest { name: string; }
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly storageKey = 'fitbook-token';
-  private readonly tokenState = signal<string | null>(localStorage.getItem(this.storageKey));
+  private readonly tokenState = signal<string | null>(this.validStoredToken());
   readonly authenticated = computed(() => Boolean(this.tokenState()));
 
-  token(): string | null { return this.tokenState(); }
+  private validStoredToken(): string | null {
+    const token = localStorage.getItem(this.storageKey);
+    if (!token || this.isExpired(token)) {
+      localStorage.removeItem(this.storageKey);
+      return null;
+    }
+    return token;
+  }
+
+  private isExpired(token: string): boolean {
+    try {
+      const encoded = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const padded = encoded + '='.repeat((4 - encoded.length % 4) % 4);
+      const payload = JSON.parse(atob(padded));
+      return typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now();
+    } catch {
+      return false;
+    }
+  }
+
+  token(): string | null {
+    const token = this.tokenState();
+    if (token && this.isExpired(token)) {
+      this.logout();
+      return null;
+    }
+    return token;
+  }
 
   login(request: LoginRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${API_URL}/auth/login`, request).pipe(

@@ -9,7 +9,7 @@ import { errorMessage } from '../core/api';
   selector: 'app-login', imports: [ReactiveFormsModule, RouterLink],
   template: `
     <main class="auth-page">
-      <a class="brand auth-brand" routerLink="/"><span class="brand-mark">F</span> FitBook</a>
+      <a class="brand auth-brand" routerLink="/"><img class="brand-mark" src="/fitbook-mark.svg" alt="" width="34" height="34"><span>FitBook</span></a>
       <section class="auth-card">
         <span class="eyebrow">Bienvenido de nuevo</span><h1>Inicia sesión</h1>
         <p class="muted">Continúa organizando tus entrenamientos.</p>
@@ -18,9 +18,9 @@ import { errorMessage } from '../core/api';
         @if (profileEmailUpdated()) { <div class="alert alert-info">Tu correo cambió. Inicia sesión con tu nuevo correo.</div> }
         @if (error()) { <div class="alert alert-error">{{ error() }}</div> }
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-          <div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" formControlName="email" autocomplete="email" placeholder="tu@correo.com">
-            @if (invalid('email')) { <small>Ingresa un correo válido.</small> }</div>
-          <div class="field"><label for="password">Contraseña</label><div class="password-field"><input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres"><button type="button" (click)="showPassword.set(!showPassword())">{{ showPassword() ? 'Ocultar' : 'Mostrar' }}</button></div>
+          <div class="field"><label for="email">Correo electrónico <span class="required-mark" aria-label="obligatorio">*</span></label><input id="email" type="email" formControlName="email" autocomplete="email" placeholder="tu@correo.com" [attr.aria-invalid]="invalid('email')">
+            @if (invalid('email')) { <small>{{ form.controls.email.errors?.['required'] ? 'El correo electrónico es obligatorio.' : 'Ingresa un correo válido de máximo 180 caracteres.' }}</small> }</div>
+          <div class="field"><label for="password">Contraseña <span class="required-mark" aria-label="obligatorio">*</span></label><div class="password-field"><input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="current-password" placeholder="Tu contraseña" [attr.aria-invalid]="invalid('password')"><button type="button" (click)="showPassword.set(!showPassword())">{{ showPassword() ? 'Ocultar' : 'Mostrar' }}</button></div>
             @if (invalid('password')) { <small>La contraseña es obligatoria.</small> }</div>
           <button class="button button-primary button-full" [disabled]="loading()">{{ loading() ? 'Ingresando…' : 'Iniciar sesión' }}</button>
         </form>
@@ -35,7 +35,7 @@ export class LoginComponent {
   readonly sessionExpired = signal(this.route.snapshot.queryParamMap.get('session') === 'expired');
   readonly profileEmailUpdated = signal(this.route.snapshot.queryParamMap.get('profile') === 'email-updated');
   readonly registered = signal(Boolean(history.state?.registered));
-  readonly form = this.fb.nonNullable.group({ email: ['', [Validators.required, Validators.email]], password: ['', Validators.required] });
+  readonly form = this.fb.nonNullable.group({ email: ['', [Validators.required, Validators.email, Validators.maxLength(180)]], password: ['', Validators.required] });
   invalid(name: 'email' | 'password'): boolean { const c = this.form.controls[name]; return c.invalid && (c.touched || c.dirty); }
   submit(): void {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
