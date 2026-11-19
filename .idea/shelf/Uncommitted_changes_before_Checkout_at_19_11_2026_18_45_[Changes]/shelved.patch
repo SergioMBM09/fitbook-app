@@ -1,0 +1,17 @@
+Index: .idea/dataSources/data_sources_history.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><DataSourcesHistory>\r\n  <DataSourceFromHistory isRemovedFromProject=\"true\">\r\n    <data-source source=\"LOCAL\" name=\"fitbook_db@localhost\" uuid=\"4d045a0d-2130-4e6e-ab24-a230979e653e\">\r\n      <database-info product=\"\" version=\"\" jdbc-version=\"\" driver-name=\"\" driver-version=\"\" dbms=\"POSTGRES\" />\r\n      <driver-ref>postgresql</driver-ref>\r\n      <synchronize>true</synchronize>\r\n      <imported>true</imported>\r\n      <remarks>C:/Users/aliss/IdeaProjects/fitbook-app/backend/src/main/resources/application.properties</remarks>\r\n      <jdbc-driver>org.postgresql.Driver</jdbc-driver>\r\n      <jdbc-url>jdbc:postgresql://localhost:5433/fitbook_db</jdbc-url>\r\n      <jdbc-additional-properties>\r\n        <property name=\"com.intellij.clouds.kubernetes.db.host.port\" />\r\n        <property name=\"com.intellij.clouds.kubernetes.db.enabled\" value=\"false\" />\r\n        <property name=\"com.intellij.clouds.kubernetes.db.container.port\" />\r\n      </jdbc-additional-properties>\r\n      <user-name>postgres</user-name>\r\n      <schema-mapping />\r\n      <working-dir>$ProjectFileDir$</working-dir>\r\n    </data-source>\r\n  </DataSourceFromHistory>\r\n  <DataSourceFromHistory isRemovedFromProject=\"false\">\r\n    <data-source source=\"LOCAL\" name=\"PostgreSQL\" uuid=\"e3822d62-e3a0-4486-9057-f4c89ab17e46\">\r\n      <database-info product=\"\" version=\"\" jdbc-version=\"\" driver-name=\"\" driver-version=\"\" dbms=\"POSTGRES\" />\r\n      <driver-ref>postgresql</driver-ref>\r\n      <synchronize>true</synchronize>\r\n      <imported>true</imported>\r\n      <configured-by-url>true</configured-by-url>\r\n      <remarks>C:/Users/aliss/IdeaProjects/fitbook-app/src/main/resources/application.properties</remarks>\r\n      <jdbc-driver>org.postgresql.Driver</jdbc-driver>\r\n      <jdbc-url>jdbc:mysql://localhost:3306/fitbook_db?useSSL=false&amp;serverTimezone=UTC</jdbc-url>\r\n      <jdbc-additional-properties>\r\n        <property name=\"com.intellij.clouds.kubernetes.db.host.port\" />\r\n        <property name=\"com.intellij.clouds.kubernetes.db.enabled\" value=\"false\" />\r\n        <property name=\"com.intellij.clouds.kubernetes.db.container.port\" />\r\n      </jdbc-additional-properties>\r\n      <user-name>postgres</user-name>\r\n      <schema-mapping />\r\n      <working-dir>$ProjectFileDir$</working-dir>\r\n    </data-source>\r\n  </DataSourceFromHistory>\r\n</DataSourcesHistory>
+===================================================================
+diff --git a/.idea/dataSources/data_sources_history.xml b/.idea/dataSources/data_sources_history.xml
+--- a/.idea/dataSources/data_sources_history.xml	(revision 3db46f0c2f40f34c22b11afd6cb4f64665e5db84)
++++ b/.idea/dataSources/data_sources_history.xml	(date 1795131768720)
+@@ -18,7 +18,7 @@
+       <working-dir>$ProjectFileDir$</working-dir>
+     </data-source>
+   </DataSourceFromHistory>
+-  <DataSourceFromHistory isRemovedFromProject="false">
++  <DataSourceFromHistory isRemovedFromProject="true">
+     <data-source source="LOCAL" name="PostgreSQL" uuid="e3822d62-e3a0-4486-9057-f4c89ab17e46">
+       <database-info product="" version="" jdbc-version="" driver-name="" driver-version="" dbms="POSTGRES" />
+       <driver-ref>postgresql</driver-ref>
