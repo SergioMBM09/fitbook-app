@@ -11,7 +11,7 @@ export interface RegisterRequest extends LoginRequest { name: string; }
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
-  private readonly storageKey = 'fitbook-token';
+  private readonly storageKey = 'fitbook-token'; // Clave para almacenar el token en localStorage
   private readonly tokenState = signal<string | null>(this.validStoredToken());
   readonly authenticated = computed(() => Boolean(this.tokenState()));
   readonly currentProfile = signal<UserProfile | null>(null);
@@ -46,7 +46,7 @@ export class AuthService {
   }
 
   login(request: LoginRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${API_URL}/auth/login`, request).pipe(
+    return this.http.post<AuthResponse>(`${API_URL}/auth/login`, request).pipe( //z
       tap(response => {
         localStorage.setItem(this.storageKey, response.accessToken);
         this.tokenState.set(response.accessToken);

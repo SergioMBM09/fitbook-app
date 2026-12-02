@@ -10,12 +10,14 @@ export class FitbookService {
 
   dashboard(): Observable<Dashboard> { return this.http.get<Dashboard>(`${API_URL}/dashboard`); }
 
+  // GET lista de ejercicios con filtros opcionales
   exercises(search = '', difficulty = ''): Observable<Exercise[]> {
     let params = new HttpParams();
     if (search.trim()) params = params.set('search', search.trim());
     if (difficulty) params = params.set('difficulty', difficulty);
     return this.http.get<Exercise[]>(`${API_URL}/exercises`, { params });
   }
+  // POST crea un nuevo ejercicio
   createExercise(payload: ExercisePayload): Observable<Exercise> {
     return this.http.post<Exercise>(`${API_URL}/exercises`, payload);
   }

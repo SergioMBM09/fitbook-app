@@ -6,6 +6,7 @@ import com.fitbook.backend.model.RoleEnum;
 import com.fitbook.backend.repository.UserRepository;
 import com.fitbook.backend.repository.ExerciseRepository;
 import com.fitbook.backend.repository.RoutineRepository;
+import com.fitbook.backend.repository.ReservaRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -18,13 +19,16 @@ public class UserService {
     private final UserRepository userRepository;
     private final ExerciseRepository exerciseRepository;
     private final RoutineRepository routineRepository;
+    private final ReservaRepository reservaRepository;
 
     public UserService(UserRepository userRepository,
                        ExerciseRepository exerciseRepository,
-                       RoutineRepository routineRepository) {
+                       RoutineRepository routineRepository,
+                       ReservaRepository reservaRepository) {
         this.userRepository = userRepository;
         this.exerciseRepository = exerciseRepository;
         this.routineRepository = routineRepository;
+        this.reservaRepository = reservaRepository;
     }
 
     public List<User> findAll() {
@@ -74,6 +78,10 @@ public class UserService {
     }
 
     private void deleteOwnedData(User user) {
+        if (reservaRepository.existsByUsuarioId(user.getId())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "No se puede eliminar una cuenta con reservas; cancela las reservas primero");
+        }
         var routines = routineRepository.findAllByOwnerEmail(user.getEmail());
         for (var routine : routines) {
             routine.getExercises().clear();

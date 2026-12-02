@@ -1,0 +1,25 @@
+<header class="navbar">
+  <a class="brand" routerLink="/">FitBook</a>
+  @if (auth.isLoggedIn()) {
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">Inicio</a>
+      <a routerLink="/servicios" routerLinkActive="active">Servicios</a>
+      <a routerLink="/mis-reservas" routerLinkActive="active">Mis reservas</a>
+      @if (auth.isAdmin()) {
+        <a routerLink="/reportes" routerLinkActive="active">Reportes</a>
+        <a routerLink="/usuarios" routerLinkActive="active">Usuarios</a>
+      }
+    </nav>
+    <button class="ghost" (click)="auth.logout()">Salir</button>
+  }
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
+
+<div class="toasts">
+  @for (t of toast.toasts(); track t.id) {
+    <div class="toast" [class.error]="t.type === 'error'">{{ t.text }}</div>
+  }
+</div>

@@ -25,9 +25,15 @@ public class JwtTokenProvider {
     @Value("${app.jwt.expiration-milliseconds}")
     private long jwtExpirationDate;
 
+    @Value("${app.jwt.allow-ephemeral:true}")
+    private boolean allowEphemeralSecret;
+
     @jakarta.annotation.PostConstruct
     void initializeSecret() {
         if (jwtSecret == null || jwtSecret.isBlank()) {
+            if (!allowEphemeralSecret) {
+                throw new IllegalStateException("JWT_SECRET debe configurarse fuera del entorno local.");
+            }
             byte[] generatedSecret = new byte[32];
             new SecureRandom().nextBytes(generatedSecret);
             jwtSecret = Base64.getEncoder().encodeToString(generatedSecret);
@@ -36,6 +42,9 @@ public class JwtTokenProvider {
         }
         if (jwtSecret.getBytes(StandardCharsets.UTF_8).length < 32) {
             throw new IllegalStateException("JWT_SECRET debe contener al menos 32 bytes.");
+        }
+        if (jwtExpirationDate <= 0) {
+            throw new IllegalStateException("JWT_EXPIRATION_MS debe ser mayor que cero.");
         }
     }
 
@@ -48,8 +57,8 @@ public class JwtTokenProvider {
                 .setSubject(username)
                 .setIssuedAt(new Date())
                 .setExpiration(expireDate)
-                .signWith(key())
-                .compact();
+                .signWith(key()) // firma con la clave secreta
+                .compact(); //cadena
     }
 
     private Key key() {
