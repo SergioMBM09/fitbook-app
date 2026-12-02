@@ -48,7 +48,6 @@
 			<artifactId>mysql-connector-j</artifactId>
 			<scope>runtime</scope>
 		</dependency>
-
 		<!-- Librerías JJWT para Tokens -->
 		<dependency>
 			<groupId>io.jsonwebtoken</groupId>

@@ -36,7 +36,7 @@ export class ExercisesComponent {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
     const raw = this.form.getRawValue(); const payload: ExercisePayload = { ...raw, description: raw.description.trim() || null };
     const current = this.editing(); if (!current) return; this.saving.set(true); this.error.set('');
-    const request = current.id ? this.api.updateExercise(current.id, payload) : this.api.createExercise(payload);
+    const request = current.id ? this.api.updateExercise(current.id, payload) : this.api.createExercise(payload); // decide si el ejercicio es nuevo o se está actualizando
     request.pipe(finalize(() => this.saving.set(false))).subscribe({ next: () => { this.editing.set(null); this.message.set(current.id ? 'Ejercicio actualizado.' : 'Ejercicio creado.'); this.load(); }, error: e => this.error.set(errorMessage(e)) });
   }
   remove(item: Exercise): void { if (!confirm(`¿Eliminar “${item.name}”? Se quitará también de las rutinas que lo usan.`)) return; this.api.deleteExercise(item.id).subscribe({ next: () => { this.message.set('Ejercicio eliminado.'); this.load(); }, error: e => this.error.set(errorMessage(e)) }); }

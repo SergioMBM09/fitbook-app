@@ -1,0 +1,141 @@
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"BackgroundAgentGlobalSettings\">\r\n    <option name=\"selectedModelId\" value=\"auto\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"6c6b00f2-d7ba-4389-b576-3038c63a903c\" name=\"Changes\" comment=\"\" />\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"CopilotPersistence\">\r\n    <persistenceIdMap>\r\n      <entry key=\"_C:/Users/aliss/IdeaProjects/fitbook-app\" value=\"3JWXRjb0rRGlFojIFKjNc1DeqVz\" />\r\n    </persistenceIdMap>\r\n  </component>\r\n  <component name=\"DatabaseLocalColorSettings\">\r\n    <colors>\r\n      <entry key=\"e3822d62-e3a0-4486-9057-f4c89ab17e46\" value=\"\" />\r\n    </colors>\r\n  </component>\r\n  <component name=\"EmbeddingIndexingInfo\">\r\n    <option name=\"cachedIndexableFilesCount\" value=\"102\" />\r\n  </component>\r\n  <component name=\"FileTemplateManagerImpl\">\r\n    <option name=\"RECENT_TEMPLATES\">\r\n      <list>\r\n        <option value=\"Class\" />\r\n      </list>\r\n    </option>\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\r\n      <map>\r\n        <entry key=\"$PROJECT_DIR$\" value=\"feature/booking\" />\r\n      </map>\r\n    </option>\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"GitHubPullRequestSearchHistory\">{\r\n  &quot;lastFilter&quot;: {\r\n    &quot;state&quot;: &quot;OPEN&quot;,\r\n    &quot;assignee&quot;: &quot;alissfch&quot;\r\n  }\r\n}</component>\r\n  <component name=\"GithubPullRequestsUISettings\">{\r\n  &quot;selectedUrlAndAccountId&quot;: {\r\n    &quot;url&quot;: &quot;https://github.com/SergioMBM09/fitbook-app.git&quot;,\r\n    &quot;accountId&quot;: &quot;b0394d61-0054-4a14-8733-07890f58ecc1&quot;\r\n  }\r\n}</component>\r\n  <component name=\"HighlightingSettingsPerFile\">\r\n    <setting file=\"jar://$MAVEN_REPOSITORY$/org/springframework/spring-orm/6.1.6/spring-orm-6.1.6-sources.jar!/org/springframework/orm/jpa/persistenceunit/SpringPersistenceUnitInfo.java\" root0=\"FORCE_HIGHLIGHTING\" />\r\n  </component>\r\n  <component name=\"MavenImportPreferences\">\r\n    <option name=\"generalSettings\">\r\n      <MavenGeneralSettings>\r\n        <option name=\"mavenHomeTypeForPersistence\" value=\"WRAPPER\" />\r\n      </MavenGeneralSettings>\r\n    </option>\r\n  </component>\r\n  <component name=\"McpProjectServerCommands\">\r\n    <commands />\r\n    <urls />\r\n  </component>\r\n  <component name=\"NextEditCompletionFeaturesState\">\r\n    <decayedCancelled>\r\n      <entry key=\"MS100\" value=\"1.6807956419408436\" />\r\n      <entry key=\"MS500\" value=\"5.043832438544066\" />\r\n      <entry key=\"S2\" value=\"12.417880534991967\" />\r\n      <entry key=\"S5\" value=\"18.07091221613398\" />\r\n      <entry key=\"S10\" value=\"21.34716125374604\" />\r\n      <entry key=\"S30\" value=\"24.25733781441981\" />\r\n      <entry key=\"S60\" value=\"25.164559695362687\" />\r\n      <entry key=\"M2\" value=\"25.840037141292868\" />\r\n      <entry key=\"M5\" value=\"26.688734914411654\" />\r\n      <entry key=\"M10\" value=\"27.703665485123636\" />\r\n      <entry key=\"M15\" value=\"30.039702351362887\" />\r\n      <entry key=\"M30\" value=\"49.76635897546117\" />\r\n      <entry key=\"H1\" value=\"112.19524107942716\" />\r\n      <entry key=\"H2\" value=\"203.48758240517668\" />\r\n      <entry key=\"H4\" value=\"284.5870880751078\" />\r\n      <entry key=\"D1\" value=\"382.18898075604864\" />\r\n      <entry key=\"W1\" value=\"402.4984721728618\" />\r\n    </decayedCancelled>\r\n    <decayedSelected>\r\n      <entry key=\"MS100\" value=\"0.0\" />\r\n      <entry key=\"MS500\" value=\"0.0\" />\r\n      <entry key=\"S2\" value=\"0.0\" />\r\n      <entry key=\"S5\" value=\"2.4379309198570097E-218\" />\r\n      <entry key=\"S10\" value=\"2.2044587826463557E-109\" />\r\n      <entry key=\"S30\" value=\"9.585747875984042E-37\" />\r\n      <entry key=\"S60\" value=\"1.3845473713802938E-18\" />\r\n      <entry key=\"M2\" value=\"1.6640443332182304E-9\" />\r\n      <entry key=\"M5\" value=\"4.6873106130618643E-4\" />\r\n      <entry key=\"M10\" value=\"0.03332650047599799\" />\r\n      <entry key=\"M15\" value=\"0.16257142971226346\" />\r\n      <entry key=\"M30\" value=\"1.1526297030368367\" />\r\n      <entry key=\"H1\" value=\"3.85142393198532\" />\r\n      <entry key=\"H2\" value=\"7.468541600810869\" />\r\n      <entry key=\"H4\" value=\"10.540780470046322\" />\r\n      <entry key=\"D1\" value=\"14.135668985448122\" />\r\n      <entry key=\"W1\" value=\"14.873166034855283\" />\r\n    </decayedSelected>\r\n    <decayedShown>\r\n      <entry key=\"MS100\" value=\"1.6342334351087022\" />\r\n      <entry key=\"MS500\" value=\"5.01506124374765\" />\r\n      <entry key=\"S2\" value=\"12.399243220884248\" />\r\n      <entry key=\"S5\" value=\"18.057831125237794\" />\r\n      <entry key=\"S10\" value=\"21.33846773270274\" />\r\n      <entry key=\"S30\" value=\"24.253656888100064\" />\r\n      <entry key=\"S60\" value=\"25.16209910077862\" />\r\n      <entry key=\"M2\" value=\"25.837325204277462\" />\r\n      <entry key=\"M5\" value=\"26.68591020459375\" />\r\n      <entry key=\"M10\" value=\"27.734290166682403\" />\r\n      <entry key=\"M15\" value=\"30.200012121868202\" />\r\n      <entry key=\"M30\" value=\"50.91698815794527\" />\r\n      <entry key=\"H1\" value=\"116.04456497564162\" />\r\n      <entry key=\"H2\" value=\"210.95433023504543\" />\r\n      <entry key=\"H4\" value=\"295.1266540437657\" />\r\n      <entry key=\"D1\" value=\"396.32438521720957\" />\r\n      <entry key=\"W1\" value=\"417.37159859640576\" />\r\n    </decayedShown>\r\n  </component>\r\n  <component name=\"ProjectColorInfo\">{\r\n  &quot;associatedIndex&quot;: 3,\r\n  &quot;fromUser&quot;: false\r\n}</component>\r\n  <component name=\"ProjectId\" id=\"3J3qIwwcNOLrC5PgesWdlH2xI1A\" />\r\n  <component name=\"ProjectSessionTemplates\">\r\n    <option name=\"panelTemplate\">\r\n      <template>\r\n        <option name=\"modeId\" value=\"Agent\" />\r\n        <option name=\"model\">\r\n          <model>\r\n            <option name=\"modelType\" value=\"builtin_id\" />\r\n            <option name=\"modelValue\" value=\"auto\" />\r\n          </model>\r\n        </option>\r\n        <option name=\"targetType\" value=\"BACKGROUND\" />\r\n        <option name=\"worktreeMode\" value=\"WORKSPACE\" />\r\n      </template>\r\n    </option>\r\n  </component>\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\">{\r\n  &quot;keyToString&quot;: {\r\n    &quot;KEY_CHAT_IN_TOOLWINDOW&quot;: &quot;false&quot;,\r\n    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,\r\n    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,\r\n    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,\r\n    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,\r\n    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,\r\n    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,\r\n    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,\r\n    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,\r\n    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,\r\n    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,\r\n    &quot;Spring Boot.AppApplication.executor&quot;: &quot;Run&quot;,\r\n    &quot;Spring Boot.BackendApplication.executor&quot;: &quot;Run&quot;,\r\n    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,\r\n    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,\r\n    &quot;git-widget-placeholder&quot;: &quot;fix/login&quot;,\r\n    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,\r\n    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,\r\n    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,\r\n    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,\r\n    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,\r\n    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,\r\n    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,\r\n    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,\r\n    &quot;ts.external.directory.path&quot;: &quot;C:\\\\Users\\\\aliss\\\\IdeaProjects\\\\fitbook-app\\\\frontend\\\\node_modules\\\\typescript\\\\lib&quot;,\r\n    &quot;ultimate.editor.notification.dismissed.AngularFreeTierEditorNotificationProvider&quot;: &quot;true&quot;\r\n  }\r\n}</component>\r\n  <component name=\"RunManager\" selected=\"Spring Boot.BackendApplication\">\r\n    <configuration name=\"AppApplication\" type=\"SpringBootApplicationConfigurationType\" factoryName=\"Spring Boot\" nameIsGenerated=\"true\">\r\n      <module name=\"app\" />\r\n      <option name=\"SPRING_BOOT_MAIN_CLASS\" value=\"com.fitbook.app.AppApplication\" />\r\n      <method v=\"2\">\r\n        <option name=\"Make\" enabled=\"true\" />\r\n      </method>\r\n    </configuration>\r\n    <configuration name=\"BackendApplication\" type=\"SpringBootApplicationConfigurationType\" factoryName=\"Spring Boot\" nameIsGenerated=\"true\">\r\n      <module name=\"backend\" />\r\n      <option name=\"SPRING_BOOT_MAIN_CLASS\" value=\"com.fitbook.backend.BackendApplication\" />\r\n      <method v=\"2\">\r\n        <option name=\"Make\" enabled=\"true\" />\r\n      </method>\r\n    </configuration>\r\n  </component>\r\n  <component name=\"SharedIndexes\">\r\n    <attachedChunks>\r\n      <set>\r\n        <option value=\"bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63\" />\r\n        <option value=\"bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63\" />\r\n      </set>\r\n    </attachedChunks>\r\n  </component>\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"6c6b00f2-d7ba-4389-b576-3038c63a903c\" name=\"Changes\" comment=\"\" />\r\n      <created>1788900023382</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1788900023382</updated>\r\n    </task>\r\n    <servers />\r\n  </component>\r\n  <component name=\"TypeScriptGeneratedFilesManager\">\r\n    <option name=\"version\" value=\"3\" />\r\n  </component>\r\n  <component name=\"Vcs.Log.Tabs.Properties\">\r\n    <option name=\"TAB_STATES\">\r\n      <map>\r\n        <entry key=\"MAIN\">\r\n          <value>\r\n            <State />\r\n          </value>\r\n        </entry>\r\n      </map>\r\n    </option>\r\n  </component>\r\n  <component name=\"XSLT-Support.FileAssociations.UIState\">\r\n    <expand />\r\n    <select />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision 137d913281781b161bf42b15faf27232f3d6641d)
++++ b/.idea/workspace.xml	(date 1795140979159)
+@@ -7,7 +7,10 @@
+     <option name="selectedModelId" value="auto" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="6c6b00f2-d7ba-4389-b576-3038c63a903c" name="Changes" comment="" />
++    <list default="true" id="6c6b00f2-d7ba-4389-b576-3038c63a903c" name="Changes" comment="">
++      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
++    </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+@@ -69,61 +72,61 @@
+   </component>
+   <component name="NextEditCompletionFeaturesState">
+     <decayedCancelled>
+-      <entry key="MS100" value="1.6807956419408436" />
+-      <entry key="MS500" value="5.043832438544066" />
+-      <entry key="S2" value="12.417880534991967" />
+-      <entry key="S5" value="18.07091221613398" />
+-      <entry key="S10" value="21.34716125374604" />
+-      <entry key="S30" value="24.25733781441981" />
+-      <entry key="S60" value="25.164559695362687" />
+-      <entry key="M2" value="25.840037141292868" />
+-      <entry key="M5" value="26.688734914411654" />
+-      <entry key="M10" value="27.703665485123636" />
+-      <entry key="M15" value="30.039702351362887" />
+-      <entry key="M30" value="49.76635897546117" />
+-      <entry key="H1" value="112.19524107942716" />
+-      <entry key="H2" value="203.48758240517668" />
+-      <entry key="H4" value="284.5870880751078" />
+-      <entry key="D1" value="382.18898075604864" />
+-      <entry key="W1" value="402.4984721728618" />
++      <entry key="MS100" value="1.386886573080629" />
++      <entry key="MS500" value="3.1178173257471458" />
++      <entry key="S2" value="5.3697082506564415" />
++      <entry key="S5" value="6.907803577525115" />
++      <entry key="S10" value="9.165152314792621" />
++      <entry key="S30" value="13.26290314375544" />
++      <entry key="S60" value="16.084183577878946" />
++      <entry key="M2" value="21.50439255453353" />
++      <entry key="M5" value="31.033347065014425" />
++      <entry key="M10" value="37.18260614627352" />
++      <entry key="M15" value="41.352209453217775" />
++      <entry key="M30" value="61.8728536737775" />
++      <entry key="H1" value="123.5898926840434" />
++      <entry key="H2" value="215.35604119289403" />
++      <entry key="H4" value="297.97988523268685" />
++      <entry key="D1" value="398.3778764519189" />
++      <entry key="W1" value="419.3763443573806" />
+     </decayedCancelled>
+     <decayedSelected>
+       <entry key="MS100" value="0.0" />
+       <entry key="MS500" value="0.0" />
+       <entry key="S2" value="0.0" />
+-      <entry key="S5" value="2.4379309198570097E-218" />
+-      <entry key="S10" value="2.2044587826463557E-109" />
+-      <entry key="S30" value="9.585747875984042E-37" />
+-      <entry key="S60" value="1.3845473713802938E-18" />
+-      <entry key="M2" value="1.6640443332182304E-9" />
+-      <entry key="M5" value="4.6873106130618643E-4" />
+-      <entry key="M10" value="0.03332650047599799" />
+-      <entry key="M15" value="0.16257142971226346" />
+-      <entry key="M30" value="1.1526297030368367" />
+-      <entry key="H1" value="3.85142393198532" />
+-      <entry key="H2" value="7.468541600810869" />
+-      <entry key="H4" value="10.540780470046322" />
+-      <entry key="D1" value="14.135668985448122" />
+-      <entry key="W1" value="14.873166034855283" />
++      <entry key="S5" value="2.9882622510554014E-234" />
++      <entry key="S10" value="2.440622663063371E-117" />
++      <entry key="S30" value="2.1364474789688412E-39" />
++      <entry key="S60" value="6.536434730119937E-20" />
++      <entry key="M2" value="3.615608903942471E-10" />
++      <entry key="M5" value="2.5452494698842133E-4" />
++      <entry key="M10" value="0.02455800157777083" />
++      <entry key="M15" value="0.13263142397732813" />
++      <entry key="M30" value="1.04109631845448" />
++      <entry key="H1" value="3.660343781783077" />
++      <entry key="H2" value="7.2809170010248065" />
++      <entry key="H4" value="10.407535632144153" />
++      <entry key="D1" value="14.105729666327994" />
++      <entry key="W1" value="14.868661753690256" />
+     </decayedSelected>
+     <decayedShown>
+-      <entry key="MS100" value="1.6342334351087022" />
+-      <entry key="MS500" value="5.01506124374765" />
+-      <entry key="S2" value="12.399243220884248" />
+-      <entry key="S5" value="18.057831125237794" />
+-      <entry key="S10" value="21.33846773270274" />
+-      <entry key="S30" value="24.253656888100064" />
+-      <entry key="S60" value="25.16209910077862" />
+-      <entry key="M2" value="25.837325204277462" />
+-      <entry key="M5" value="26.68591020459375" />
+-      <entry key="M10" value="27.734290166682403" />
+-      <entry key="M15" value="30.200012121868202" />
+-      <entry key="M30" value="50.91698815794527" />
+-      <entry key="H1" value="116.04456497564162" />
+-      <entry key="H2" value="210.95433023504543" />
+-      <entry key="H4" value="295.1266540437657" />
+-      <entry key="D1" value="396.32438521720957" />
+-      <entry key="W1" value="417.37159859640576" />
++      <entry key="MS100" value="1.3392817107338708" />
++      <entry key="MS500" value="3.0688330137094937" />
++      <entry key="S2" value="5.349941164212556" />
++      <entry key="S5" value="6.898303175865601" />
++      <entry key="S10" value="9.1592184399424" />
++      <entry key="S30" value="13.260190502873922" />
++      <entry key="S60" value="16.082561672508927" />
++      <entry key="M2" value="21.50300504708959" />
++      <entry key="M5" value="31.03148199460836" />
++      <entry key="M10" value="37.205005507674116" />
++      <entry key="M15" value="41.48288347194952" />
++      <entry key="M30" value="62.912086681741776" />
++      <entry key="H1" value="127.24821237497328" />
++      <entry key="H2" value="222.63519534923748" />
++      <entry key="H4" value="308.38621464367634" />
++      <entry key="D1" value="412.4833409750124" />
++      <entry key="W1" value="434.2449663432847" />
+     </decayedShown>
+   </component>
+   <component name="ProjectColorInfo">{
+@@ -189,7 +192,7 @@
+       </method>
+     </configuration>
+     <configuration name="BackendApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+-      <module name="backend" />
++      <module name="app" />
+       <option name="SPRING_BOOT_MAIN_CLASS" value="com.fitbook.backend.BackendApplication" />
+       <method v="2">
+         <option name="Make" enabled="true" />
